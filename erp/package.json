@@ -1,0 +1,18 @@
+{
+  "name": "blini-group-erp",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c red,cyan \"dotnet watch --project apps/api/BliniGroup.Api.csproj\" \"npm run dev -w @blini/web\"",
+    "build": "dotnet build apps/api/BliniGroup.Api.csproj && npm run build -w @blini/web",
+    "test": "dotnet test tests/BliniGroup.Api.Tests && npm run test -w @blini/web",
+    "lint": "dotnet build --no-restore apps/api/BliniGroup.Api.csproj && npm run lint -w @blini/web",
+    "db:migrate": "dotnet tool restore && dotnet ef database update --project apps/api",
+    "setup": "npm ci && dotnet restore tests/BliniGroup.Api.Tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": { "node": ">=22" }
+}

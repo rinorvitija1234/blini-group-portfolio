@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="apps/api/BliniGroup.Api.csproj" />
+  <Project Path="apps/desktop/BliniGroup.Desktop.csproj" />
+  <Project Path="tests/BliniGroup.Api.Tests/BliniGroup.Api.Tests.csproj" />
+</Solution>
