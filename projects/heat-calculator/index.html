@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator nxehjeje dhe pompë termike</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGradient" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="20" fill="url(#logoGradient)" opacity="0.15" />
+            <path d="M18 30L24 18L30 30H18Z" fill="#2563EB" />
+            <path d="M24 15L24 33" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="brand-label">TermoPro</p>
+          <p class="brand-tagline">Zgjidhje inteligjente për ngrohje dhe ventilim</p>
+        </div>
+      </div>
+      <span class="badge">Version 1.0</span>
+    </header>
+
+    <main class="content-grid">
+      <section class="hero-panel">
+        <span class="eyebrow">Zgjidhja e ekspertëve</span>
+        <h1>Kalkuloni kapacitetin e pompës termike dhe ajrosjen në mënyrë të saktë</h1>
+        <p class="hero-copy">Futni parametrat e ambientit tuaj dhe merrni raport të qartë me ngarkesën e nxemjes, rekomandimin e pompës dhe ajrosjen optimale.</p>
+        <ul class="hero-features">
+          <li>Rekomandime sipas temperaturës dhe izolimit</li>
+          <li>Matje transparente të ngarkesës termike</li>
+          <li>Optimale për shtëpi, zyra dhe sipërmarrje të vogla</li>
+        </ul>
+      </section>
+
+      <section class="calculator-panel">
+        <div class="panel-header">
+          <p class="subheading">Kalkulatori</p>
+          <h2>Parametrat e ambientit</h2>
+          <p>Zgjidhni vlerat e sipërfaqes, temperaturës, izolimit dhe ajrosjes për një rezultat të saktë.</p>
+        </div>
+
+        <form id="calculatorForm" class="form-grid">
+          <div class="field-group">
+            <label for="area">Sipërfaqja (m²)</label>
+            <input type="number" id="area" min="1" step="1" value="100" required>
+          </div>
+
+          <div class="field-group">
+            <label for="height">Lartësia e tavanit (m)</label>
+            <input type="number" id="height" min="2" step="0.1" value="2.8" required>
+          </div>
+
+          <div class="field-group">
+            <label for="indoorTemp">Temperatura brenda (°C)</label>
+            <input type="number" id="indoorTemp" step="0.5" value="20" required>
+          </div>
+
+          <div class="field-group">
+            <label for="outdoorTemp">Temperatura e jashtme (°C)</label>
+            <input type="number" id="outdoorTemp" step="0.5" value="-5" required>
+          </div>
+
+          <div class="field-group">
+            <label for="insulation">Cilësia e izolimit</label>
+            <select id="insulation">
+              <option value="0.25">E mirë (kursim energjie)</option>
+              <option value="0.35" selected>Mesatare</option>
+              <option value="0.5">E dobët (humbje më të mëdha)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="spaceType">Lloji i ambientit</label>
+            <select id="spaceType">
+              <option value="residential" selected>Rezidencial</option>
+              <option value="commercial">Komercial</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="ventilationMode">Rezim ajrosjeje</label>
+            <select id="ventilationMode">
+              <option value="0.35">E zakonshme (0.35 ACH)</option>
+              <option value="0.6">E përforcuar (0.60 ACH)</option>
+              <option value="1.0">Komercial / zyrë (1.00 ACH)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="occupants">Numri i banorëve</label>
+            <input type="number" id="occupants" min="1" step="1" value="4" required>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="calculateBtn">Llogarit</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <section class="results-panel" id="results">
+      <div class="results-header">
+        <p class="subheading">Rezultatet</p>
+        <h2>Rezultatet tuaja në kohë reale</h2>
+      </div>
+      <div class="result-grid">
+        <article class="result-card accent">
+          <span>Ngarkesa e nxemjes</span>
+          <strong id="heatLoad">--</strong>
+          <p>Kërkesa totale termike për ambientin tuaj.</p>
+        </article>
+
+        <article class="result-card">
+          <span>Pompë termike e rekomanduar</span>
+          <strong id="pumpRecommendation">--</strong>
+          <p>Zgjedhja ideale bazuar në temperaturën dhe ngarkesën.</p>
+        </article>
+
+        <article class="result-card">
+          <span>Ajrosja e nevojshme</span>
+          <strong id="airFlow">--</strong>
+          <p>M³/h ajër të jashtëm për rehati dhe cilësi të brendshme.</p>
+        </article>
+
+        <article class="result-card">
+          <span>Ndërrim ajri</span>
+          <strong id="airChangeRateResult">--</strong>
+          <p>Numri i ndryshimeve të ajrit për orë (ACH).</p>
+        </article>
+      </div>
+      <p class="result-note" id="note"></p>
+    </section>
+
+    <footer class="footer">
+      <p>Konsultoni një specialist HVAC për projektim të plotë dhe përzgjedhje të pompës së saktë.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

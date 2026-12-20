@@ -1,0 +1,282 @@
+@model SupermarketManagementSystem.Models.SupermarketViewModel
+@{
+    ViewData["Title"] = "Supermarket Management System";
+}
+
+<section class="topbar">
+    <div>
+        <p class="eyebrow">Admin / Manager / Cashier</p>
+        <h1>Supermarket Management System</h1>
+        <p class="lead-text">Manage products, stock, sales, suppliers, staff, receipts and reports from one fast SQLite-backed dashboard.</p>
+    </div>
+    <div class="db-path">Database: @Model.DatabasePath</div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="notice">@Model.Message</div>
+}
+
+<section class="metric-grid">
+    @foreach (var metric in Model.Metrics)
+    {
+        <article class="metric-card">
+            <span>@metric.Label</span>
+            <strong>@metric.Value</strong>
+        </article>
+    }
+</section>
+
+<section class="workspace-grid">
+    <article class="panel pos-panel">
+        <div class="panel-heading">
+            <h2>POS Sales</h2>
+            <span>Barcode or name search</span>
+        </div>
+        <form asp-action="RecordSale" method="post" class="form-grid">
+            <label>
+                Product
+                <input name="productSearch" placeholder="390000000001 or Coca-Cola" required />
+            </label>
+            <label>
+                Quantity
+                <input name="quantity" type="number" min="0.01" step="0.01" value="1" required />
+            </label>
+            <label>
+                Payment
+                <select name="paymentMethod">
+                    <option>Cash</option>
+                    <option>Card</option>
+                    <option>Combined</option>
+                </select>
+            </label>
+            <label>
+                Cash received
+                <input name="cashReceived" type="number" min="0" step="0.01" value="0" required />
+            </label>
+            <button type="submit">Complete sale</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <h2>Stock Alerts</h2>
+            <span>Low, empty, expired and near-expiry</span>
+        </div>
+        <div class="list-stack">
+            @foreach (var alert in Model.StockAlerts)
+            {
+                <div class="alert-row">
+                    <strong>@alert.AlertType</strong>
+                    <span>@alert.ProductName</span>
+                    <small>@alert.Details</small>
+                </div>
+            }
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Products</h2>
+        <span>ProductID, barcode, price, VAT, stock and expiry</span>
+    </div>
+    <form asp-action="CreateProduct" method="post" class="form-grid dense-form">
+        <input name="barcode" placeholder="Barcode" required />
+        <input name="productName" placeholder="Product name" required />
+        <select name="categoryId">
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.CategoryId">@category.CategoryName</option>
+            }
+        </select>
+        <input name="purchasePrice" type="number" min="0" step="0.01" placeholder="Purchase price" required />
+        <input name="sellingPrice" type="number" min="0" step="0.01" placeholder="Selling price" required />
+        <input name="quantityInStock" type="number" min="0" step="0.01" placeholder="Stock" required />
+        <select name="unit">
+            <option>cope</option>
+            <option>kg</option>
+            <option>liter</option>
+            <option>pakete</option>
+        </select>
+        <input name="expiryDate" type="date" required />
+        <select name="supplierId">
+            @foreach (var supplier in Model.Suppliers)
+            {
+                <option value="@supplier.SupplierId">@supplier.SupplierName</option>
+            }
+        </select>
+        <input name="vat" type="number" min="0" step="0.01" value="18" required />
+        <select name="status">
+            <option>Active</option>
+            <option>Inactive</option>
+        </select>
+        <button type="submit">Add product</button>
+    </form>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Barcode</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Buy</th>
+                    <th>Sell</th>
+                    <th>Stock</th>
+                    <th>Expiry</th>
+                    <th>Supplier</th>
+                    <th>VAT</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.Products)
+                {
+                    <tr>
+                        <td>@product.ProductId</td>
+                        <td>@product.Barcode</td>
+                        <td>@product.ProductName</td>
+                        <td>@product.Category</td>
+                        <td>@product.PurchasePrice.ToString("0.00")</td>
+                        <td>@product.SellingPrice.ToString("0.00")</td>
+                        <td>@product.QuantityInStock.ToString("0.##") @product.Unit</td>
+                        <td>@product.ExpiryDate</td>
+                        <td>@product.Supplier</td>
+                        <td>@product.Vat.ToString("0.##")%</td>
+                        <td>@product.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="workspace-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <h2>Categories</h2>
+            <span>Admin CRUD</span>
+        </div>
+        <form asp-action="CreateCategory" method="post" class="inline-form">
+            <input name="categoryName" placeholder="New category" required />
+            <button type="submit">Add</button>
+        </form>
+        <div class="chip-list">
+            @foreach (var category in Model.Categories)
+            {
+                <span>@category.CategoryName</span>
+            }
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <h2>Suppliers</h2>
+            <span>Products by supplier</span>
+        </div>
+        <form asp-action="CreateSupplier" method="post" class="form-grid">
+            <input name="supplierName" placeholder="Supplier name" required />
+            <input name="phone" placeholder="Phone" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <input name="address" placeholder="Address" required />
+            <input name="companyName" placeholder="Company name" required />
+            <button type="submit">Add supplier</button>
+        </form>
+        <div class="list-stack">
+            @foreach (var supplier in Model.Suppliers)
+            {
+                <div class="compact-row">
+                    <strong>@supplier.SupplierName</strong>
+                    <span>@supplier.CompanyName, @supplier.Phone</span>
+                </div>
+            }
+        </div>
+    </article>
+</section>
+
+<section class="workspace-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <h2>Staff</h2>
+            <span>Role, schedule and salary</span>
+        </div>
+        <form asp-action="CreateStaff" method="post" class="form-grid">
+            <input name="firstName" placeholder="First name" required />
+            <input name="lastName" placeholder="Last name" required />
+            <select name="role">
+                <option>Admin</option>
+                <option>Manager</option>
+                <option>Cashier</option>
+            </select>
+            <input name="phone" placeholder="Phone" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <input name="salary" type="number" min="0" step="0.01" placeholder="Salary" required />
+            <input name="schedule" placeholder="08:00-16:00" required />
+            <select name="status">
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+            <input name="username" placeholder="Username" required />
+            <input name="password" type="password" placeholder="Password" required />
+            <button type="submit">Add staff</button>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>Role</th><th>Schedule</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var person in Model.Staff)
+                    {
+                        <tr><td>@person.FullName</td><td>@person.Role</td><td>@person.WorkSchedule</td><td>@person.Status</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <h2>Reports</h2>
+            <span>Daily, monthly, profit and payments</span>
+        </div>
+        <div class="report-grid">
+            @foreach (var report in Model.Reports)
+            {
+                <div class="report-card">
+                    <span>@report.ReportName</span>
+                    <strong>@report.Value</strong>
+                    <small>@report.Details</small>
+                </div>
+            }
+        </div>
+        <button type="button" onclick="window.print()" class="print-button">Print reports</button>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Recent Receipts</h2>
+        <span>Invoices saved in database</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Receipt</th><th>Date</th><th>Cashier</th><th>Total</th><th>Payment</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var sale in Model.RecentSales)
+                {
+                    <tr>
+                        <td>#@sale.SaleId</td>
+                        <td>@sale.SoldAt</td>
+                        <td>@sale.Cashier</td>
+                        <td>@sale.Total.ToString("0.00") EUR</td>
+                        <td>@sale.PaymentMethod</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

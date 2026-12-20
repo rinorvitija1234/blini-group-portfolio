@@ -30,4 +30,7 @@
 **/*.tgz
 **/*.exe
 **/*.dll
+**/__pycache__/
+**/.data/
+**/*.pyc
 **/.DS_Store

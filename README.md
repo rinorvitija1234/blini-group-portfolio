@@ -1,4 +1,19 @@
-# Blini Group
+# Rinor Vitija · Software portfolio
+
+I build web interfaces and data tools with React, TypeScript, JavaScript, C# and SQL. The projects below include coursework and AI-assisted prototypes. All examples are for local evaluation with fictional data.
+
+## Start here
+
+| Project | Review path |
+| --- | --- |
+| [Inventory interface](erp/) | Follow an inventory transfer from a React screen to a PostgreSQL transaction. |
+| [Storefront and checkout](projects/marketplace/) | Run four automated tests for search, product variants, checkout and imports. |
+| [Interactive 3D viewer](projects/product-viewer/) | Rotate the model and inspect the opening mechanism with a keyboard or pointer. |
+| [Flight reservations](projects/flight-reservations/) | Compare the three SQL views with the results shown in the browser. |
+
+[Browse all 22 additional projects and their setup instructions](projects/) · [Frontend review task](projects/REVIEW.md)
+
+## Blini Group
 
 Two software projects from my student portfolio. The website helps a visitor find a product. The inventory application tracks what happens to stock when a sale is made or goods move between warehouses.
 
@@ -20,4 +35,3 @@ Two software projects from my student portfolio. The website helps a visitor fin
 These are portfolio demos prepared with AI assistance. They use sample data and exclude private deployments, live customer information and original account credentials. They are intended for local review. Each directory contains setup instructions.
 
 Rinor Vitija
-

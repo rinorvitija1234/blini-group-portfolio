@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Restaurant Name</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Our Restaurant</h1>
+            <p>Delicious food made with love</p>
+            <button onclick="scrollToMenu()">View Menu</button>
+        </div>
+        <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+    </section>
+
+    <section id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+                <h3>Pizza</h3>
+                <p>Delicious pizza with fresh ingredients</p>
+                <span>$15.99</span>
+            </div>
+            <div class="menu-item">
+                <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+                <h3>Burger</h3>
+                <p>Juicy burger with all the fixings</p>
+                <span>$12.99</span>
+            </div>
+            <div class="menu-item">
+                <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+                <h3>Pasta</h3>
+                <p>Authentic pasta dishes</p>
+                <span>$14.99</span>
+            </div>
+            <div class="menu-item">
+                <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+                <h3>Salad</h3>
+                <p>Fresh and healthy salads</p>
+                <span>$9.99</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <span aria-hidden="true" style="display:block;font-size:3rem;padding:1rem;text-align:center">&#127860;</span>
+            <p>We are a family-owned restaurant serving the best food in town. Our chefs use only the freshest ingredients to create memorable dining experiences.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-info">
+            <p>Address: 123 Main St, City, State</p>
+            <p>Phone: (123) 456-7890</p>
+            <p>Email: demo9@example.invalid</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Restaurant Name. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

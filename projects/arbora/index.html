@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbora Restaurant | Kuzhine Mesdhetare</title>
+  <meta name="description" content="Arbora Restaurant ofron kuzhine mesdhetare moderne, produkte te fresketa dhe rezervime online.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Navigimi kryesor">
+      <a class="brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>Arbora</strong>
+          <small>Restaurant</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Hap menune" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">Rreth nesh</a>
+        <a href="#reservation">Rezervo</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Kuzhine mesdhetare moderne</p>
+        <h1>Shije e fresket, ambient elegant dhe sherbim qe mbahet mend.</h1>
+        <p class="hero-copy">Arbora sjell perberes lokal, gatime sezonale dhe nje pervoje te qete per darka familjare, takime biznesi dhe mbremje speciale.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#reservation">Rezervo tavoline</a>
+          <a class="btn secondary" href="#menu">Shiko menune</a>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section intro">
+      <div>
+        <p class="eyebrow">Hapur cdo dite</p>
+        <h2>Restorant per dreka te shpejta dhe darka me stil.</h2>
+      </div>
+      <div class="intro-stats" aria-label="Informacion i shkurter">
+        <article>
+          <strong>12:00 - 23:30</strong>
+          <span>Orari</span>
+        </article>
+        <article>
+          <strong>4.8/5</strong>
+          <span>Vleresime</span>
+        </article>
+        <article>
+          <strong>35+</strong>
+          <span>Pjata sezonale</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Menu e zgjedhur</p>
+        <h2>Pjatat me te kerkuara</h2>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" alt="Pasta me salce domatesh dhe borzilok">
+          <div>
+            <h3>Pasta Arbora</h3>
+            <p>Pasta artizanale, domate te pjekura, borzilok i fresket dhe parmixhan.</p>
+            <span>12.50 EUR</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Mish i pjekur me garniture">
+          <div>
+            <h3>Fileto e Pjekur</h3>
+            <p>Mish i marinuar 24 ore, pure patatesh dhe salce vere te kuqe.</p>
+            <span>18.90 EUR</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Sallate e fresket me perime">
+          <div>
+            <h3>Sallate Mesdhetare</h3>
+            <p>Perime sezonale, djathe i bardhe, ullinj dhe vaj ulliri ekstra i virgjer.</p>
+            <span>9.80 EUR</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-image" role="img" aria-label="Ambient restoranti me tavolina te shtruara"></div>
+      <div class="about-content">
+        <p class="eyebrow">Rreth Arbora</p>
+        <h2>Gatuajme me perberes te fresket dhe teknike moderne.</h2>
+        <p>Koncepti yne bashkon recetat familjare me prezantim bashkekohor. Cdo pjate pergatitet ne moment, me fokus te shija e paster dhe detajet qe e bejne darken te vecante.</p>
+        <ul class="feature-list">
+          <li>Produkte lokale dhe sezonale</li>
+          <li>Verera te zgjedhura nga rajoni</li>
+          <li>Rezervime per evente private</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section reservation" id="reservation">
+      <div class="reservation-copy">
+        <p class="eyebrow">Rezervime</p>
+        <h2>Siguro tavolinen tende.</h2>
+        <p>Ploteso te dhenat dhe ne do te konfirmojme rezervimin. Formulari funksionon lokalisht per demonstrim dhe tregon nje mesazh konfirmimi.</p>
+      </div>
+
+      <form class="reservation-form" id="reservationForm">
+        <label>
+          Emri
+          <input type="text" name="name" placeholder="Emri juaj" required>
+        </label>
+        <label>
+          Telefoni
+          <input type="tel" name="phone" placeholder="+383 ..." required>
+        </label>
+        <label>
+          Data
+          <input type="date" name="date" required>
+        </label>
+        <label>
+          Ora
+          <input type="time" name="time" required>
+        </label>
+        <label>
+          Persona
+          <select name="guests" required>
+            <option value="">Zgjidh</option>
+            <option>2 persona</option>
+            <option>3 persona</option>
+            <option>4 persona</option>
+            <option>5+ persona</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit">Dergo rezervimin</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div>
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>Arbora</strong>
+          <small>Restaurant</small>
+        </span>
+      </a>
+      <p>Rruga Nene Tereza 24, Prishtine</p>
+    </div>
+    <div>
+      <strong>Kontakt</strong>
+      <a href="tel:000000001">000000002</a>
+      <a href="mailto:demo1@example.invalid">demo1@example.invalid</a>
+    </div>
+    <div>
+      <strong>Orari</strong>
+      <p>E Hene - E Diel: 12:00 - 23:30</p>
+      <p>Kuzhina mbyllet ne 22:45</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

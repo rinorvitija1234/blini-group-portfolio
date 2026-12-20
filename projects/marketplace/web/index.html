@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discover electronics, beauty, home essentials and more at Iron Shark Market.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#15131d">
+  <title>Iron Shark Market | Online store</title>
+  <link rel="icon" href="/media/ironshark-logo.png">
+  <link rel="stylesheet" href="/market.css">
+  <script type="module" src="/market.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="utility"><div class="wrap utility-inner">
+    <span><svg class="icon"><use href="/media/icons.svg#MapPin"></use></svg> EUR €</span>
+    <span class="preview-label" data-copy="Private demo">Private demo</span>
+    <label class="language"><span class="sr">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="sq">Shqip</option><option value="de">Deutsch</option></select></label>
+  </div></div>
+  <header class="masthead"><div class="wrap masthead-inner">
+    <a class="brand" href="/" aria-label="Iron Shark, home">
+      <img src="/media/ironshark-logo.png" alt="" width="44" height="44">
+      <span>IRON<span class="brand-accent">SHARK</span><small>M A R K E T</small></span>
+    </a>
+    <div class="search-wrap">
+      <form class="search" id="search" action="/catalog">
+        <label class="sr" for="query" data-copy="Search the catalog">Search the catalog</label>
+        <input id="query" name="q" type="search" autocomplete="off" placeholder="Search across all departments…" aria-controls="suggestions">
+        <button type="submit" aria-label="Search"><svg class="icon"><use href="/media/icons.svg#Search"></use></svg></button>
+      </form>
+      <div class="suggestions" id="suggestions" hidden></div>
+    </div>
+    <div class="header-actions">
+      <a href="/account" aria-label="Account"><svg class="icon"><use href="/media/icons.svg#UserRound"></use></svg><span data-copy="Account">Account</span></a>
+      <a href="/saved" aria-label="Saved"><svg class="icon"><use href="/media/icons.svg#Heart"></use></svg><span data-copy="Saved">Saved</span></a>
+      <a class="bag" href="/cart" aria-label="Cart"><svg class="icon"><use href="/media/icons.svg#ShoppingBag"></use></svg><span data-copy="Cart">Cart</span><b id="cart-count">0</b></a>
+    </div>
+  </div></header>
+  <nav class="nav-band" aria-label="Main navigation"><div class="wrap nav-inner">
+    <button class="category-button" id="category-toggle" aria-controls="category-menu" aria-expanded="false"><svg class="icon"><use href="/media/icons.svg#Menu"></use></svg><span data-copy="All categories">All categories</span><svg class="icon nav-chevron"><use href="/media/icons.svg#ChevronDown"></use></svg></button>
+    <a class="offer-nav" href="/catalog?deals=1"><svg class="icon"><use href="/media/icons.svg#Tag"></use></svg><span data-copy="Deals">Deals</span></a>
+    <a href="/catalog?category=electronics" data-copy="Electronics">Electronics</a><a href="/catalog?category=beauty" data-copy="Beauty & Makeup">Beauty &amp; Makeup</a>
+    <a href="/catalog?category=home" data-copy="Home & Kitchen">Home &amp; Kitchen</a><a class="nav-extra" href="/catalog?sort=new" data-copy="New arrivals">New arrivals</a>
+    <div class="category-menu" id="category-menu" hidden></div>
+  </div></nav>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="opening">
+      <aside class="department-list" aria-label="Categories">
+        <a href="/catalog?category=electronics">Electronics & Accessories</a><a href="/catalog?category=beauty">Beauty & Makeup</a>
+        <a href="/catalog?category=home">Home & Kitchen</a><a href="/catalog?category=personal-care">Personal Care</a>
+        <a href="/catalog?category=fashion">Fashion & Accessories</a><a href="/catalog?category=kids">Toys & Kids</a>
+        <a href="/catalog?category=tools">Auto & Tools</a><a href="/catalog?category=sports">Sport & Fitness</a>
+      </aside>
+      <section class="hero">
+        <img class="hero-image" src="/media/hero.webp" alt="" width="1750" height="592" fetchpriority="high">
+        <div class="hero-copy"><p class="campaign"><svg class="icon"><use href="/media/icons.svg#Zap"></use></svg><span data-copy="TECH WEEK">TECH WEEK</span></p><h1 data-copy="Crank it up.">Crank it up.</h1><p data-copy="Headphones, phones and tech for every day.">Headphones, phones and tech for every day.</p><a class="button" href="/catalog?category=electronics" data-copy="Shop electronics">Shop electronics</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer" id="footer"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

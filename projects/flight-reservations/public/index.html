@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flight Reservation Database</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Databaze SQLite</p>
+        <h1>Views dhe Triggers - Flight Reservation Database</h1>
+      </div>
+      <button id="refreshBtn" class="icon-button" title="Rifresko te dhenat" aria-label="Rifresko te dhenat">↻</button>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Permbledhje">
+        <article>
+          <span>Pasagjere</span>
+          <strong id="passengerTotal">0</strong>
+        </article>
+        <article>
+          <span>Fluturime</span>
+          <strong id="flightTotal">0</strong>
+        </article>
+        <article>
+          <span>Rezervime</span>
+          <strong id="reservationTotal">0</strong>
+        </article>
+        <article>
+          <span>Pagesa Paid</span>
+          <strong id="paidTotal">0</strong>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <div class="panel">
+          <div class="section-title">
+            <p class="eyebrow">Views</p>
+            <h2>Shfaq te dhenat nga databaza</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Zgjedh view">
+            <button class="tab is-active" data-view="passenger-reservations">Pasagjer + Rezervim</button>
+            <button class="tab" data-view="passenger-flight-payments">Pasagjer + Fluturim + Pagese</button>
+            <button class="tab" data-view="paid-reservations">Vetem Paid</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="viewHead"></thead>
+              <tbody id="viewBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="section-title">
+            <p class="eyebrow">Trigger test</p>
+            <h2>Shto fluturim</h2>
+          </div>
+          <form id="flightForm" class="form-grid">
+            <label>
+              Kodi
+              <input name="flight_code" placeholder="FL-500" required>
+            </label>
+            <label>
+              Nga
+              <input name="origin" placeholder="Prishtine" required>
+            </label>
+            <label>
+              Ne
+              <input name="destination" placeholder="Paris" required>
+            </label>
+            <label>
+              Data
+              <input name="departure_date" type="date" required>
+            </label>
+            <label>
+              Cmimi
+              <input name="price" type="number" step="0.01" placeholder="120" required>
+            </label>
+            <button type="submit">Shto fluturimin</button>
+          </form>
+          <p id="formMessage" class="message" role="status"></p>
+        </aside>
+      </section>
+
+      <section class="split">
+        <div>
+          <div class="section-title">
+            <p class="eyebrow">Problem 1</p>
+            <h2>Rezervimet me pagese te perfunduar</h2>
+          </div>
+          <div id="paidReservations" class="reservation-list"></div>
+        </div>
+        <div>
+          <div class="section-title">
+            <p class="eyebrow">Problem 2</p>
+            <h2>Cmimi negativ ndalohet me trigger</h2>
+          </div>
+          <p class="plain-text">
+            Provo te shtosh nje fluturim me cmim negativ. Databaza do ta refuzoje kerkesen nga trigger-i
+            <code>trg_flight_price_insert_positive</code>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

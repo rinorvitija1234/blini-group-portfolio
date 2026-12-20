@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Data Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Data Manager</h1>
+    <form id="entryForm">
+      <input type="date" id="date" required>
+      <input type="text" id="title" placeholder="Title" required>
+      <textarea id="content" placeholder="Content" required></textarea>
+      <button type="submit">Add Entry</button>
+    </form>
+    <div id="entries"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

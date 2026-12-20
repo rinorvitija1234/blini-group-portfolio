@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Liria Bistro - restorant modern me kuzhine mesdhetare, rezervime online, menu sezonale dhe ambiente per evente private."
+    />
+    <title>Liria Bistro | Restorant Mesdhetar</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="Liria Bistro">
+        <span class="brand-mark">LB</span>
+        <span>Liria Bistro</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Hap menune" aria-expanded="false" data-nav-toggle>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" data-nav>
+        <a href="#menu">Menu</a>
+        <a href="#story">Historia</a>
+        <a href="#gallery">Galeria</a>
+        <a href="#reservation">Rezervo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-bg" role="img" aria-label="Tavoline elegante restoranti me pjata mesdhetare"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Kuzhine mesdhetare ne zemer te qytetit</p>
+          <h1>Liria Bistro</h1>
+          <p class="hero-copy">
+            Darka te qeta, shije sezonale dhe sherbim elegant per mysafire qe duan nje pervoje te vecante.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#reservation">Rezervo tavoline</a>
+            <a class="btn btn-secondary" href="#menu">Shiko menune</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-strip" aria-label="Informacion i shpejte">
+        <div>
+          <span>Orari</span>
+          <strong>Hene - Diele, 11:00 - 23:30</strong>
+        </div>
+        <div>
+          <span>Telefon</span>
+          <strong>000000002</strong>
+        </div>
+        <div>
+          <span>Adresa</span>
+          <strong>Rr. Nena Tereze 18, Prishtine</strong>
+        </div>
+      </section>
+
+      <section class="section intro-section">
+        <div class="section-kicker">Eksperience e kompletuar</div>
+        <div class="intro-grid">
+          <h2>Per klientet qe zgjedhin cilesi, atmosfere dhe shije me identitet.</h2>
+          <p>
+            Liria Bistro kombinon prodhime lokale, teknika moderne dhe receta mesdhetare. Cdo pjate pergatitet per
+            te ndjere freski, ngjyre dhe balancim te paster ne shije.
+          </p>
+        </div>
+      </section>
+
+      <section class="section menu-section" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Menu sezonale</p>
+            <h2>Pjatat me te kerkuara</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filtro menune">
+            <button class="tab active" type="button" data-filter="all">Te gjitha</button>
+            <button class="tab" type="button" data-filter="starters">Fillime</button>
+            <button class="tab" type="button" data-filter="mains">Kryesore</button>
+            <button class="tab" type="button" data-filter="desserts">Embelsira</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" data-menu-grid>
+          <article class="menu-card" data-category="starters">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+              alt="Bruschetta me domate, borzilok dhe vaj ulliri"
+            />
+            <div>
+              <span>Fillim</span>
+              <h3>Bruschetta Adriatike</h3>
+              <p>Buke artizanale, domate qershi, borzilok, krem djathi dhe vaj ulliri ekstra i virgjer.</p>
+              <strong>5.90 EUR</strong>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="starters">
+            <img
+              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=900&q=85"
+              alt="Antipaste mesdhetare me perime dhe mish te pjekur"
+            />
+            <div>
+              <span>Fillim</span>
+              <h3>Antipaste Liria</h3>
+              <p>Perzgjedhje djatherash, ullinj, perime te pjekura, proshute e thate dhe salce shtepie.</p>
+              <strong>9.50 EUR</strong>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="mains">
+            <img
+              src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=85"
+              alt="Pasta kremoze me salce domatesh dhe barishte"
+            />
+            <div>
+              <span>Kryesore</span>
+              <h3>Tagliatelle Rustica</h3>
+              <p>Pasta e fresket, salce domatesh te pjekura ngadale, parmesan dhe borzilok i fresket.</p>
+              <strong>11.80 EUR</strong>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="mains">
+            <img
+              src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=85"
+              alt="Biftek i pjekur me garniture perimesh"
+            />
+            <div>
+              <span>Kryesore</span>
+              <h3>Ribeye me Rozmarine</h3>
+              <p>Biftek i pjekur ne temperature te kontrolluar, patate te arta dhe salce vere te kuqe.</p>
+              <strong>24.00 EUR</strong>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <img
+              src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"
+              alt="Panna cotta me fruta te fresketa"
+            />
+            <div>
+              <span>Embelsire</span>
+              <h3>Panna Cotta me Manaferra</h3>
+              <p>Krem i bute vaniljeje, coulis manaferre dhe therrime bajamesh te pjekura.</p>
+              <strong>4.90 EUR</strong>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <img
+              src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=85"
+              alt="Tiramisu klasik italian"
+            />
+            <div>
+              <span>Embelsire</span>
+              <h3>Tiramisu Klasik</h3>
+              <p>Mascarpone, espresso, kakao i hidhur dhe biskota te njoma me receten tone.</p>
+              <strong>5.20 EUR</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image">
+          <img
+            src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=1200&q=85"
+            alt="Ambient i ngrohte restoranti me ndricim elegant"
+          />
+        </div>
+        <div class="story-content">
+          <p class="section-kicker">Historia jone</p>
+          <h2>Nje vend per darka te bukura dhe kujtime qe mbeten.</h2>
+          <p>
+            Ekipi yne punon me furnitore lokale dhe menu qe ndryshon me sezonin. Ambienti eshte projektuar per takime
+            pune, darka familjare, net romantike dhe evente private.
+          </p>
+          <dl class="stats">
+            <div>
+              <dt>12+</dt>
+              <dd>vite eksperience</dd>
+            </div>
+            <div>
+              <dt>4.9</dt>
+              <dd>vleresim nga klientet</dd>
+            </div>
+            <div>
+              <dt>60</dt>
+              <dd>vende ne salle</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Galeria</p>
+            <h2>Atmosfere, pjata dhe detaje</h2>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Salle restoranti elegante" />
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85" alt="Tavoline me pjata te ndryshme" />
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Restorant me ndricim te ngrohte" />
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="Gotat dhe darka ne tavoline" />
+        </div>
+      </section>
+
+      <section class="events-section">
+        <div>
+          <p class="section-kicker">Evente private</p>
+          <h2>Rezervime per festa, darka biznesi dhe mbramje familjare.</h2>
+        </div>
+        <a class="btn btn-dark" href="#reservation">Kerko oferte</a>
+      </section>
+
+      <section class="section reviews-section">
+        <p class="section-kicker">Klientet</p>
+        <h2>Cfare thone mysafiret</h2>
+        <div class="reviews-grid">
+          <blockquote>
+            <p>"Sherbim shume korrekt, ushqim i fresket dhe ambient qe duket premium pa qene i ftohte."</p>
+            <cite>Arta M.</cite>
+          </blockquote>
+          <blockquote>
+            <p>"Menu e balancuar, prezantim i bukur dhe staf qe di te rekomandoje pijen e duhur."</p>
+            <cite>Leon D.</cite>
+          </blockquote>
+          <blockquote>
+            <p>"E rezervuam per nje darke biznesi. Gjithcka ishte e organizuar dhe ne kohe."</p>
+            <cite>Elira K.</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="reservation-section" id="reservation">
+        <div class="reservation-copy">
+          <p class="section-kicker">Rezervime online</p>
+          <h2>Siguro tavolinen tende sot.</h2>
+          <p>
+            Ploteso te dhenat dhe stafi yne te kontakton per konfirmim. Per evente private, shkruaj numrin e personave
+            dhe kerkesat speciale.
+          </p>
+        </div>
+
+        <form class="reservation-form" data-reservation-form>
+          <label>
+            Emri
+            <input type="text" name="name" placeholder="Emri juaj" required />
+          </label>
+          <label>
+            Telefoni
+            <input type="tel" name="phone" placeholder="+383..." required />
+          </label>
+          <label>
+            Data
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            Ora
+            <input type="time" name="time" required />
+          </label>
+          <label>
+            Persona
+            <select name="guests" required>
+              <option value="">Zgjidh</option>
+              <option>2 persona</option>
+              <option>3-4 persona</option>
+              <option>5-8 persona</option>
+              <option>Event privat</option>
+            </select>
+          </label>
+          <label>
+            Shenim
+            <textarea name="note" rows="4" placeholder="Alergji, rast special, kerkesa..."></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Dergo rezervimin</button>
+          <p class="form-message" role="status" data-form-message></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand" href="#home" aria-label="Liria Bistro">
+          <span class="brand-mark">LB</span>
+          <span>Liria Bistro</span>
+        </a>
+        <p>Restorant mesdhetar me menu sezonale, ambient elegant dhe sherbim profesional.</p>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <p>000000002</p>
+        <p>demo7@example.invalid</p>
+      </div>
+      <div>
+        <h3>Orari</h3>
+        <p>Hene - Diele</p>
+        <p>11:00 - 23:30</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
